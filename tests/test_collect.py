@@ -30,7 +30,13 @@ def test_one_device_per_adopted_device(unifi, cfg):
     # Reached at its LAN address; stat/device gives the WAN one.
     assert udm.host == "192.168.1.1"
     assert udm.ips == ["203.0.113.10", "192.168.1.1", "192.168.20.1", "192.168.30.1"]
-    assert [m.root for m in udm.macs] == ["74:ac:b9:00:00:01", "74:ac:b9:00:00:02"]
+    # The LAN bridge MAC from network_table, normalized and once, so the
+    # network scan's node for the gateway merges with this one (issue omini#58).
+    assert [m.root for m in udm.macs] == [
+        "74:ac:b9:00:00:01",
+        "74:ac:b9:00:00:02",
+        "76:ac:b9:00:00:01",
+    ]
     assert (udm.uptime_s, udm.cpu_pct, udm.mem_pct) == (864000, 12.5, 61.3)
     assert udm.load_avg == [0.42, 0.38, 0.35]
     assert (udm.mem_total_bytes, udm.mem_used_bytes) == (4124000000, 2528000000)

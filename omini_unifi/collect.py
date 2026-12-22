@@ -762,8 +762,12 @@ def device(
     up = uplink(d, names, known, {n.remote_mac for n in neighbors if n.remote_mac})
     if up:
         neighbors.append(up)
+    # A gateway answers ARP on its LANs with a bridge MAC that is only in
+    # network_table (often a port MAC with the locally administered bit set):
+    # without it the network scan's node for the gateway never merges.
+    tables = ["ethernet_table", *(["network_table"] if gateway else [])]
     macs = list(
-        dict.fromkeys([m, *(x for e in d.get("ethernet_table") or [] if (x := mac(e.get("mac"))))])
+        dict.fromkeys([m, *(x for t in tables for e in d.get(t) or [] if (x := mac(e.get("mac"))))])
     )
     stats = d.get("system-stats") or {}
     ip = text(d.get("ip"))

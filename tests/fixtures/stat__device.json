@@ -29,6 +29,11 @@
         {"mac": "74:ac:b9:00:00:01", "num_port": 8, "name": "eth0"},
         {"mac": "74:ac:b9:00:00:02", "num_port": 1, "name": "eth8"}
       ],
+      "network_table": [
+        {"_id": "net-lan", "name": "LAN", "mac": "76:AC:B9:00:00:01", "ip": "192.168.1.1"},
+        {"_id": "net-iot", "name": "IoT", "mac": "76:ac:b9:00:00:01", "ip": "192.168.20.1"},
+        {"_id": "net-guest", "name": "Guest", "ip": "192.168.30.1"}
+      ],
       "port_table": [
         {"port_idx": 1, "name": "Port 1", "ifname": "eth0", "media": "GE", "up": true, "speed": 1000, "full_duplex": true, "rx_bytes": 123456789, "tx_bytes": 987654321, "rx_errors": 0, "tx_errors": 0, "is_uplink": false, "sfp_found": false, "network_name": "lan"},
         {"port_idx": 2, "name": "Port 2", "ifname": "eth1", "media": "GE", "up": false, "speed": 0, "full_duplex": false, "rx_bytes": 0, "tx_bytes": 0, "rx_errors": 0, "tx_errors": 0, "is_uplink": false, "sfp_found": false, "network_name": "lan"},
